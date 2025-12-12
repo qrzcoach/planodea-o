@@ -1,0 +1,276 @@
+/* ===== Corpo e Header ===== */
+body {
+    background: #0b0b0b;
+    color: #f7d44a;
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.subtitle {
+    margin-top: 5px;
+    color: #d9bb3c;
+    font-size: 16px;
+}
+
+/* ===== Indicadores ===== */
+.metrics {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.metric {
+    background: #121212;
+    padding: 18px 30px;
+    border-radius: 12px;
+    border: 1px solid #3a3a3a;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: all 0.3s;
+}
+
+.metric:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 215, 0, 0.4);
+}
+
+.metric span {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* ===== Formulário ===== */
+.form-card {
+    background: #111;
+    border-radius: 14px;
+    padding: 30px;
+    width: 85%;
+    margin: 20px auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-card h2 {
+    margin: 0 0 10px 0;
+}
+
+.grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+input, select {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    background: #1a1a1a;
+    color: #f7d44a;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 8px #ffd70044;
+    outline: none;
+}
+
+/* Botão adicionar */
+.btn-add {
+    margin-top: 25px;
+    width: 100%;
+    padding: 16px;
+    background: #ffd700;
+    color: #000;
+    font-weight: 700;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-add:hover {
+    background: #ffe488;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255,215,0,0.4);
+}
+
+/* ===== Tabela ===== */
+.table-area {
+    width: 95%;
+    margin: 30px auto;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 1200px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+    transition: all 0.2s;
+}
+
+th {
+    background: #1a1a1a;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+tr:hover {
+    background: #1f1f1f;
+}
+
+.status-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: #000;
+}
+
+.green { background: #00ff7f; }
+.yellow { background: #ffd700; }
+.red { background: #ff4d4d; }
+.gray { background: #bdbdbd; }
+
+button.finish {
+    background: transparent;
+    border: 1px solid #ffd700;
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: #ffd700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+button.finish:hover {
+    background: #ffd700;
+    color: #000;
+}
+
+.completed {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+input[readonly] {
+    background: #222;
+    color: #f7d44a;
+}
+
+/* Colunas maiores */
+th:nth-child(2), td:nth-child(2) { width: 30%; text-align: left; }
+th:nth-child(1), td:nth-child(1) { width: 15%; text-align: left; }
+
+/* ===== Modal ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    padding-top: 80px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow:auto;
+    background: rgba(0,0,0,0.85);
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background: #111;
+    margin: auto;
+    padding: 20px;
+    border-radius: 14px;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+    animation: slideDown 0.3s;
+}
+
+.close {
+    color: #f7d44a;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover { color: #ffd700; }
+
+.modal input, .modal select {
+    width: 100%;
+    margin-top: 5px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #1a1a1a;
+    color: #f7d44a;
+}
+
+.modal button {
+    padding: 12px;
+    margin-top: 10px;
+    background: #ffd700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+
+.modal button:hover { background: #ffe488; }
+
+.modal .delete-btn {
+    background: #ff4d4d;
+    color: #fff;
+}
+
+.modal .delete-btn:hover {
+    background: #ff1a1a;
+}
+
+/* ===== Animações ===== */
+@keyframes fadeIn {
+    from {opacity:0;} to {opacity:1;}
+}
+
+@keyframes slideDown {
+    from {transform:translateY(-50px);opacity:0;} to {transform:translateY(0);opacity:1;}
+}
+
+/* ===== Responsividade ===== */
+@media(max-width: 1024px){
+    .form-card, .modal-content { width: 90%; }
+    table { min-width: 900px; }
+}
+
+@media(max-width: 600px){
+    .grid { flex-direction: column; }
+    table { font-size: 12px; }
+}
