@@ -1,403 +1,463 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<title>Plano de Ação - Pneus Planalto</title>
-
-<style>
-/* ======== ESTILO ======== */
-body {
-    background:#0b0b0b;
-    color:#f7d44a;
-    font-family:'Inter',Arial,sans-serif;
-    margin:0;
-    padding:0;
-}
-
-header{
-    text-align:center;
-    padding:20px 20px;
-    border-bottom:1px solid #333;
-}
-h1{margin:0;font-size:32px;}
-.subtitle{margin-top:5px;color:#d9bb3c;font-size:16px;}
-
-.metrics{
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    margin-top:20px;
-    flex-wrap:wrap;
-}
-
-.metric{
-    background:#121212;
-    padding:15px 25px;
-    border-radius:12px;
-    text-align:center;
-    min-width:120px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.4);
-}
-
-.metric span{
-    font-size:28px;
-    font-weight:700;
-    display:block;
-}
-
-.form-card{
-    background:#111;
-    border-radius:14px;
-    padding:20px 30px;
-    width:90%;
-    max-width:900px;
-    margin:30px auto;
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-    box-shadow:0 4px 20px rgba(0,0,0,0.5);
-}
-
-.form-card h2{
-    margin-top:0;
-    color:#ffd700;
-    cursor:pointer;
-}
-
-input, select{
-    width:100%;
-    padding:12px;
-    border-radius:8px;
-    border:1px solid #444;
-    background:#1a1a1a;
-    color:#f7d44a;
-    font-size:14px;
-}
-
-button{
-    cursor:pointer;
-    transition:0.3s;
-    border:none;
-    border-radius:6px;
-    padding:6px 12px;
-    font-weight:600;
-}
-
-button:hover{transform:translateY(-1px);}
-
-table{
-    width:90%;
-    max-width:1200px;
-    margin:20px auto 50px auto;
-    border-collapse:collapse;
-}
-
-th,td{
-    padding:10px 6px;
-    text-align:center;
-    border-bottom:1px solid #333;
-}
-
-.description{
-    text-align:left;
-    max-width:500px;
-}
-
-.status-chip{
-    padding:5px 8px;
-    border-radius:12px;
-    font-weight:600;
-    font-size:12px;
-}
-
-.green{background:#00ff7f;color:#000;}
-.red{background:#ff4d4d;color:#fff;}
-.gray{background:#bdbdbd;color:#000;}
-
-.action-btn{
-    font-size:12px;
-    padding:5px 8px;
-}
-
-.finish{background:#00ff7f;color:#000;}
-.edit{background:#ffd700;color:#000;}
-.delete{background:#ff4d4d;color:white;}
-
-.modal{
-    display:none;
-    position:fixed;
-    left:0; top:0;
-    width:100%; height:100%;
-    background:rgba(0,0,0,0.85);
-    align-items:center;
-    justify-content:center;
-}
-
-.modal-content{
-    background:#111;
-    padding:20px;
-    border-radius:14px;
-    width:40%;
-    max-width:500px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-}
-
-.close{
-    color:#ffd700;
-    float:right;
-    font-size:28px;
-    cursor:pointer;
-}
-
-.completed{
-    opacity:0.5;
-    text-decoration:line-through;
-}
-
-/* RESPONSIVO */
-@media(max-width:700px){
-    .modal-content{width:90%;}
-    table{width:95%;}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plano de Ação Pneus Planalto</title>
+  <style>
+    body {
+      background: #0b0b0b;
+      color: #f7d44a;
+      font-family: 'Inter', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 20px 20px;
+      border-bottom: 1px solid #333;
+    }
+    h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+    .subtitle {
+      margin-top: 5px;
+      color: #d9bb3c;
+      font-size: 16px;
+    }
+    .metrics {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .metric {
+      background: #121212;
+      padding: 15px 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      min-width: 120px;
+    }
+    .metric span {
+      font-size: 28px;
+      font-weight: 700;
+      display: block;
+    }
+    .form-card {
+      background: #111;
+      border-radius: 14px;
+      padding: 20px 30px;
+      width: 90%;
+      max-width: 900px;
+      margin: 30px auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .form-card h2 {
+      margin-top: 0;
+      color: #ffd700;
+      cursor: pointer;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #1a1a1a;
+      color: #f7d44a;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    input:focus, select:focus {
+      border-color: #ffd700;
+      outline: none;
+      box-shadow: 0 0 6px #ffd70044;
+    }
+    button {
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      padding: 4px 8px;
+      margin: 2px;
+      font-weight: 600;
+    }
+    button:hover {
+      transform: translateY(-1px);
+    }
+    table {
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto 50px auto;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px 6px;
+      text-align: center;
+      border-bottom: 1px solid #333;
+      vertical-align: top;
+    }
+    th {
+      background: #1a1a1a;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    td {
+      text-align: center;
+      font-size: 14px;
+    }
+    td.description {
+      max-width: 500px;
+      text-align: left;
+      word-wrap: break-word;
+    }
+    tr:hover {
+      background: #1f1f1f;
+    }
+    .completed {
+      opacity: 0.5;
+      text-decoration: line-through;
+    }
+    .status-chip {
+      padding: 5px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      color: #000;
+      font-size: 12px;
+    }
+    .green {
+      background: #00ff7f;
+    }
+    .yellow {
+      background: #ffd700;
+      color: #000;
+    }
+    .red {
+      background: #ff4d4d;
+    }
+    .gray {
+      background: #bdbdbd;
+      color: #000;
+    }
+    .action-btn {
+      min-width: 70px;
+      padding: 5px;
+      font-size: 12px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .finish {
+      background: #00ff7f;
+      color: #000;
+    }
+    .finish:hover {
+      background: #00cc5a;
+    }
+    .edit {
+      background: #ffd700;
+      color: #000;
+    }
+    .edit:hover {
+      background: #e6c200;
+    }
+    .delete {
+      background: #ff4d4d;
+      color: #fff;
+    }
+    .delete:hover {
+      background: #cc3a3a;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: #111;
+      padding: 20px 30px;
+      border-radius: 14px;
+      width: 40%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .close {
+      color: #f7d44a;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: #ffd700;
+    }
+    .modal button {
+      width: 100%;
+    }
+    @media(max-width: 800px) {
+      .form-card, .modal-content, table {
+        width: 95%;
+      }
+      td.description {
+        max-width: 200px;
+      }
+    }
+  </style>
 </head>
 <body>
 
 <header>
-<h1>Plano de Ação - Pneus Planalto</h1>
-<p class="subtitle">Gestão de Demandas</p>
-
-<div class="metrics">
+  <h1>Plano de Ação Pneus Planalto</h1>
+  <p class="subtitle">Gestão de Demandas</p>
+  <div class="metrics">
     <div class="metric"><span id="totalActions">0</span>Total</div>
     <div class="metric"><span id="completedActions">0</span>Concluídas</div>
     <div class="metric"><span id="delayedActions">0</span>Atrasadas</div>
-</div>
+  </div>
 </header>
 
 <section class="form-card">
-<h2 onclick="toggleForm()">Nova Ação <span id="toggleIcon" style="float:right;">▼</span></h2>
-
-<div id="formContent" style="display:none;">
+  <h2 onclick="toggleForm()">Nova Ação <span id="toggleIcon" style="float:right;">&#9660;</span></h2>
+  <div id="formContent" style="display:none; margin-top:10px; gap:10px; flex-direction:column;">
     <input id="descricao" placeholder="Descrição da Ação">
-
-    <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <input id="dataInicio" type="date">
-        <input id="dataFim" type="date">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <input id="dataInicio" type="date" onchange="updateCalculations()">
+      <input id="dataFim" type="date" onchange="updateCalculations()">
     </div>
-
-    <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <input id="area" placeholder="Área">
-        <select id="responsavel">
-            <option>Luiz Vitor</option>
-            <option>Luiz Marques</option>
-            <option>Administrativo</option>
-            <option>Kauany</option>
-        </select>
-        <select id="coresponsavel">
-            <option>Luiz Vitor</option>
-            <option>Luiz Marques</option>
-            <option>Administrativo</option>
-            <option>Kauany</option>
-        </select>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <input id="area" placeholder="Área de Atuação">
+      <select id="responsavel">
+        <option>Luiz Vitor</option>
+        <option>Luiz Marques</option>
+        <option>Administrativo</option>
+        <option>Kauany</option>
+      </select>
+      <select id="coresponsavel">
+        <option>Luiz Vitor</option>
+        <option>Luiz Marques</option>
+        <option>Administrativo</option>
+        <option>Kauany</option>
+      </select>
     </div>
-
     <button onclick="addAction()">Adicionar</button>
-</div>
+  </div>
 </section>
 
 <section>
-<table id="actionTable">
-<thead>
-<tr>
-<th>Descrição</th>
-<th>Início</th>
-<th>Fim</th>
-<th>Prazo</th>
-<th>Corridos</th>
-<th>Status</th>
-<th>Área</th>
-<th>Resp.</th>
-<th>Co-Resp.</th>
-<th>Ações</th>
-</tr>
-</thead>
-<tbody></tbody>
-</table>
+  <table id="actionTable">
+    <thead>
+      <tr>
+        <th>Descrição</th>
+        <th>Data Início</th>
+        <th>Data Fim</th>
+        <th>Prazo (dias)</th>
+        <th>Tempo Corrido (dias)</th>
+        <th>Status</th>
+        <th>Área</th>
+        <th>Responsável</th>
+        <th>Co-Resp.</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
 </section>
 
 <!-- MODAL EDITAR -->
 <div id="editModal" class="modal">
-<div class="modal-content">
-<span class="close" onclick="closeModal()">&times;</span>
-<h3>Editar Ação</h3>
-
-<input id="editDescricao">
-<input id="editDataInicio" type="date">
-<input id="editDataFim" type="date">
-<input id="editArea">
-<select id="editResponsavel">
-<option>Luiz Vitor</option>
-<option>Luiz Marques</option>
-<option>Administrativo</option>
-<option>Kauany</option>
-</select>
-<select id="editCoResponsavel">
-<option>Luiz Vitor</option>
-<option>Luiz Marques</option>
-<option>Administrativo</option>
-<option>Kauany</option>
-</select>
-
-<button class="edit" onclick="saveEdit()">Salvar</button>
-<button class="delete" onclick="deleteAction()">Excluir</button>
-</div>
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3>Editar Atividade</h3>
+    <input id="editDescricao" placeholder="Descrição">
+    <input id="editDataInicio" type="date" onchange="calcEditPrazo()">
+    <input id="editDataFim" type="date" onchange="calcEditPrazo()">
+    <input id="editArea" placeholder="Área">
+    <select id="editResponsavel">
+      <option>Luiz Vitor</option>
+      <option>Luiz Marques</option>
+      <option>Administrativo</option>
+      <option>Kauany</option>
+    </select>
+    <select id="editCoResponsavel">
+      <option>Luiz Vitor</option>
+      <option>Luiz Marques</option>
+      <option>Administrativo</option>
+      <option>Kauany</option>
+    </select>
+    <button class="edit" onclick="saveEdit()">Salvar</button>
+    <button class="delete" onclick="deleteAction()">Excluir</button>
+  </div>
 </div>
 
 <script>
-/* ========== LÓGICA DO SISTEMA ========== */
-
-let actions = [];
+// Variáveis
+let actions = JSON.parse(localStorage.getItem('actions')) || [];
 let editIndex = null;
 
-/* Corrige cálculo de dias */
-function hojeZerado(){
-    const h = new Date();
-    h.setHours(0,0,0,0);
-    return h;
+// Funções
+function toggleForm(){
+    const content = document.getElementById("formContent");
+    const icon = document.getElementById("toggleIcon");
+    if(content.style.display === "none"){
+        content.style.display = "flex";
+        icon.innerHTML = "&#9650;";
+    } else {
+        content.style.display = "none";
+        icon.innerHTML = "&#9660;";
+    }
 }
 
 function daysBetween(start,end){
-    const ms = 1000*60*60*24;
-    return Math.round((new Date(end)-new Date(start))/ms);
+    const msPerDay = 1000*60*60*24;
+    return Math.round((new Date(end)-new Date(start))/msPerDay);
 }
 
-function formatDate(str){
-    const d = new Date(str);
+function formatDate(dateStr){
+    const d = new Date(dateStr);
     if(isNaN(d)) return "";
-    return d.toLocaleDateString("pt-BR");
+    let day = String(d.getDate()).padStart(2,'0');
+    let month = String(d.getMonth()+1).padStart(2,'0');
+    let year = d.getFullYear();
+    return `${day}/${month}/${year}`;
 }
 
-function toggleForm(){
-    const c = document.getElementById("formContent");
-    const icon = document.getElementById("toggleIcon");
-    if(c.style.display==="none"){
-        c.style.display="block"; icon.textContent="▲";
-    } else {
-        c.style.display="none"; icon.textContent="▼";
-    }
-}
-
+// Adicionar nova atividade
 function addAction(){
-    const descricao = descricao.value.trim();
-    const inicio = dataInicio.value;
-    const fim = dataFim.value;
+    const descricao = document.getElementById("descricao").value.trim();
+    const inicio = document.getElementById("dataInicio").value;
+    const fim = document.getElementById("dataFim").value;
     const area = document.getElementById("area").value.trim();
-    const responsavel = responsavel.value;
-    const coresponsavel = coresponsavel.value;
+    const responsavel = document.getElementById("responsavel").value;
+    const coresponsavel = document.getElementById("coresponsavel").value;
 
     if(!descricao || !inicio || !fim){
-        alert("Preencha descrição, início e fim"); return;
+        alert("Preencha Descrição, Data Início e Data Fim");
+        return;
     }
 
     const prazo = daysBetween(inicio,fim);
-    const tempo = daysBetween(inicio,hojeZerado());
-    const status = tempo>prazo ? "red" : "green";
+    const tempo = daysBetween(inicio,new Date());
+    const status = tempo > prazo ? "red" : "green";
 
-    actions.push({descricao,inicio,fim,prazo,tempo,status,area,responsavel,coresponsavel,concluidaEm:""});
-    save(); render();
+    const action = {descricao, inicio, fim, prazo, tempo, status, area, responsavel, coresponsavel, concluidaEm: ""};
+    actions.push(action);
+
+    // Salva no localStorage
+    localStorage.setItem('actions', JSON.stringify(actions));
+
+    renderTable();
+
+    document.getElementById("descricao").value = "";
+    document.getElementById("dataInicio").value = "";
+    document.getElementById("dataFim").value = "";
+    document.getElementById("area").value = "";
 }
 
-function render(){
+// Renderiza a tabela
+function renderTable() {
     const tbody = document.querySelector("#actionTable tbody");
-    tbody.innerHTML="";
-
-    actions.forEach((a,i)=>{
+    tbody.innerHTML = "";
+    actions.forEach((act, i) => {
         const tr = document.createElement("tr");
-        if(a.status==="gray") tr.classList.add("completed");
-
-        tr.innerHTML=`
-            <td class="description">${a.descricao}</td>
-            <td>${formatDate(a.inicio)}</td>
-            <td>${formatDate(a.fim)}</td>
-            <td>${a.prazo}</td>
-            <td>${a.tempo}</td>
-            <td><span class="status-chip ${a.status}">
-                ${a.status==="green"?"Em Dia":a.status==="red"?"Atrasada":"Concluída"}
-            </span></td>
-            <td>${a.area}</td>
-            <td>${a.responsavel}</td>
-            <td>${a.coresponsavel}</td>
+        if (act.status === "gray") tr.classList.add("completed");
+        tr.innerHTML = `
+            <td class="description">${act.descricao}</td>
+            <td>${formatDate(act.inicio)}</td>
+            <td>${formatDate(act.fim)}</td>
+            <td>${act.prazo}</td>
+            <td>${act.tempo}</td>
+            <td><span class="status-chip ${act.status}">${act.status === "green" ? "Em Dia" : act.status === "red" ? "Atrasada" : "Concluída"}</span></td>
+            <td>${act.area}</td>
+            <td>${act.responsavel}</td>
+            <td>${act.coresponsavel}</td>
             <td>
-                ${a.status!=="gray"
-                ? `<button class="finish" onclick="concluir(${i})">Concluir</button>`
-                : `Concluída`}
-                <button class="edit" onclick="openEdit(${i})">Editar</button>
-                <button class="delete" onclick="deleteAction(${i})">Excluir</button>
+                ${act.status !== "gray" ? `<button class="action-btn finish" onclick="concluir(${i})">Concluir</button>` : "Concluída em " + formatDate(act.concluidaEm)}
+                <button class="action-btn edit" onclick="openEdit(${i})">Editar</button>
+                <button class="action-btn delete" onclick="deleteAction(${i})">Excluir</button>
             </td>
         `;
         tbody.appendChild(tr);
     });
-
     updateIndicators();
 }
 
-function concluir(i){
-    actions[i].status="gray";
-    actions[i].concluidaEm=new Date().toISOString().split("T")[0];
-    save(); render();
+// Concluir atividade
+function concluir(i) {
+    actions[i].status = "gray";
+    actions[i].concluidaEm = new Date().toISOString().split('T')[0];
+    localStorage.setItem('actions', JSON.stringify(actions));
+    renderTable();
 }
 
-function openEdit(i){
-    editIndex=i;
-    const a = actions[i];
-
-    editDescricao.value=a.descricao;
-    editDataInicio.value=a.inicio;
-    editDataFim.value=a.fim;
-    editArea.value=a.area;
-    editResponsavel.value=a.responsavel;
-    editCoResponsavel.value=a.coresponsavel;
-
-    editModal.style.display="flex";
+// Editar atividade
+function openEdit(i) {
+    editIndex = i;
+    const act = actions[i];
+    document.getElementById("editDescricao").value = act.descricao;
+    document.getElementById("editDataInicio").value = act.inicio;
+    document.getElementById("editDataFim").value = act.fim;
+    document.getElementById("editArea").value = act.area;
+    document.getElementById("editResponsavel").value = act.responsavel;
+    document.getElementById("editCoResponsavel").value = act.coresponsavel;
+    document.getElementById("editModal").style.display = "flex";
 }
 
-function closeModal(){ editModal.style.display="none"; }
-
-function saveEdit(){
-    const a = actions[editIndex];
-    a.descricao=editDescricao.value.trim();
-    a.inicio=editDataInicio.value;
-    a.fim=editDataFim.value;
-    a.area=editArea.value.trim();
-    a.responsavel=editResponsavel.value;
-    a.coresponsavel=editCoResponsavel.value;
-
-    a.prazo=daysBetween(a.inicio,a.fim);
-    a.tempo=daysBetween(a.inicio,hojeZerado());
-    a.status = a.status==="gray" ? "gray" : (a.tempo>a.prazo?"red":"green");
-
-    save(); render(); closeModal();
+function closeModal() {
+    document.getElementById("editModal").style.display = "none";
 }
 
-function deleteAction(i=null){
-    if(i!==null) actions.splice(i,1);
-    else actions.splice(editIndex,1);
-    save(); render(); closeModal();
+function saveEdit() {
+    const act = actions[editIndex];
+    act.descricao = document.getElementById("editDescricao").value.trim();
+    act.inicio = document.getElementById("editDataInicio").value;
+    act.fim = document.getElementById("editDataFim").value;
+    act.area = document.getElementById("editArea").value.trim();
+    act.responsavel = document.getElementById("editResponsavel").value;
+    act.coresponsavel = document.getElementById("editCoResponsavel").value;
+    act.prazo = daysBetween(act.inicio, act.fim);
+    act.tempo = daysBetween(act.inicio, new Date());
+    act.status = act.status === "gray" ? "gray" : (act.tempo > act.prazo ? "red" : "green");
+
+    localStorage.setItem('actions', JSON.stringify(actions));
+    renderTable();
+    closeModal();
 }
 
-function updateIndicators(){
-    totalActions.textContent = actions.length;
-    completedActions.textContent = actions.filter(a=>a.status==="gray").length;
-    delayedActions.textContent = actions.filter(a=>a.status==="red").length;
+// Excluir atividade
+function deleteAction(i = null) {
+    if (i !== null) {
+        actions.splice(i, 1);
+    } else if (editIndex !== null) {
+        actions.splice(editIndex, 1);
+        closeModal();
+    }
+    localStorage.setItem('actions', JSON.stringify(actions));
+    renderTable();
 }
 
-/* SALVAR NO LOCALSTORAGE */
-function save(){ localStorage.setItem("actions",JSON.stringify(actions)); }
-function load(){ actions = JSON.parse(localStorage.getItem("actions")||"[]"); render(); }
+// Atualizar indicadores
+function updateIndicators() {
+    document.getElementById("totalActions").textContent = actions.length;
+    document.getElementById("completedActions").textContent = actions.filter(a => a.status === "gray").length;
+    document.getElementById("delayedActions").textContent = actions.filter(a => a.status === "red").length;
+}
 
-load();
+// Carregar atividades do localStorage ao carregar a página
+renderTable();
 </script>
 </body>
 </html>
